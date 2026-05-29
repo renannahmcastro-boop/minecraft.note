@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⛏️ Guia de Sobrevivência Minecraft</title>
+    <style>
+        :root {
+            --dirt: #8b5a2b;
+            --dirt-dark: #6b3f1f;
+            --grass: #5b8c3e;
+            --grass-top: #7ec850;
+            --stone: #7a7a7a;
+            --stone-light: #9a9a9a;
+            --wood: #b8945c;
+            --wood-dark: #8b6b3e;
+            --planks: #c8a050;
+            --water: #3355aa;
+            --lava: #ff4400;
+            --gold: #f5c842;
+            --iron: #d4d4d4;
+            --diamond: #55ffff;
+            --redstone: #cc0000;
+            --emerald: #44dd44;
+            --obsidian: #1a0a2e;
+            --bg: #1a1a1a;
+            --panel: #2d2d2d;
+            --text: #e0e0e0;
+            --text-dark: #1a1a1a;
+            --border: #3d3d3d;
+            --pixel: 2px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            font-family: 'Courier New', 'Consolas', monospace;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            background-image:
+                repeating-linear-gradient(0deg, #1a1a1a 0px, #1a1a1a 16px, #111 16px, #111 32px),
+                repeating-linear-gradient(90deg, #1a1a1a 0px, #1a1a1a 16px, #111 16px, #111 32px);
+            background-size: 32px 32px;
+            overflow-x: hidden;
+        }
+
+        /* ============ CÉU COM NUVENS PIXELADAS ============ */
+        .sky-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            pointer-events: none;
+            z-index: 0;
+            background: linear-gradient(180deg, #1a3a6a 0%, #4a7aba 60%, #7aaccc 100%);
+            border-bottom: 8px solid #5b8c3e;
+            image-rendering: pixelated;
+        }
+        .cloud {
+            position: absolute;
+            background: #e8e8e8;
+            border: 2px solid #ccc;
+            image-rendering: pixelated;
+            box-shadow: 2px 2px 0 #00000022;
+        }
+        .cloud1 {
+            width: 80px;
+            height: 20px;
+            top: 25px;
+            left: 10%;
+            animation: drift 35s linear infinite;
+        }
+        .cloud2 {
+            width: 60px;
+            height: 16px;
+            top: 50px;
+            left: 45%;
+            animation: drift 28s linear infinite;
+        }
+        .cloud3 {
+            width: 100px;
+            height: 22px;
+            top: 15px;
+            left: 70%;
+            animation: drift 40s linear infinite;
+        }
+        .cloud4 {
+            width: 50px;
+            height: 14px;
+            top: 60px;
+            left: 85%;
+            animation: drift 32s linear infinite;
+        }
+        @keyframes drift {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-120vw);
+            }
+        }
+
+        /* ============ SOL PIXELADO ============ */
+        .sun {
+            position: fixed;
+            top: 20px;
+            right: 60px;
+            width: 36px;
+            height: 36px;
+            background: #f5c842;
+            border: 3px solid #ffaa00;
+            box-shadow: 0 0 20px #f5c84288, 0 0 60px #f5c84244;
+            image-rendering: pixelated;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .sun::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 8px;
+            width: 14px;
+            height: 6px;
+            background: #f5c842;
+            border: 2px solid #ffaa00;
+        }
+        .sun::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: -8px;
+            width: 6px;
+            height: 14px;
+            background: #f5c842;
+            border: 2px solid #ffaa00;
+        }
+
+        /* ============ HEADER ============ */
+        .header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 30px 10px 20px;
+            margin-top: 0;
+            background: transparent;
+        }
+        .header .title-block {
+            display: inline-block;
+            background: #2a1a0a;
+            border: 4px solid #5c3a1e;
+            padding: 16px 32px;
+            box-shadow: 6px 6px 0 #00000088, 0 0 40px #00000066;
+            image-rendering: pixelated;
+            position: relative;
+        }
+        .header .title-block::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid #8b5a2b;
+            pointer-events: none;
+            image-rendering: pixelated;
+        }
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #f5f5f5;
+            text-shadow: 4px 4px 0 #00000088, 0 0 40px #7ec85066;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            margin: 0;
+            image-rendering: pixelated;
+        }
+        .header .sub {
+            color: #ffdd88;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        /* ============ HOTBAR DECORATIVA ============ */
+        .hotbar-decor {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 0;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 0;
+        }
+        .hotbar-slot {
+            width: 38px;
+            height: 38px;
+            background: #8b8b8b;
+            border: 3px solid #555;
+            border-bottom: 5px solid #333;
+            image-rendering: pixelated;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 2px 2px 0 #00000055;
+            transition: all 0.15s;
+            cursor: pointer;
+            position: relative;
+        }
+        .hotbar-slot:hover {
+            border-color: #fff;
+            background: #aaa;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px #00000088;
+        }
+        .hotbar-slot.selected {
+            border-color: #fff;
+            border-bottom-color: #fff;
+            background: #bbb;
+            transform: translateY(-6px);
+            box-shadow: 0 8px 16px #000000aa;
+        }
+        .hotbar-slot.selected::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 6px;
+            background: #fff;
+            image-rendering: pixelated;
+        }
+
+        /* ============ NAV ============ */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #2a1a0a;
+            border-bottom: 5px solid #5c3a1e;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3px;
+            box-shadow: 0 4px 20px #000000aa;
+            image-rendering: pixelated;
+        }
+        .nav-btn {
+            background: #5c3a1e;
+            border: 2px solid #8b5a2b;
+            color: #ddd;
+            padding: 9px 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.1s;
+            image-rendering: pixelated;
+            box-shadow: 2px 2px 0 #00000055;
+            position: relative;
+            white-space: nowrap;
+        }
+        .nav-btn:hover {
+            background: #8b5a2b;
+            border-color: #b8945c;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px #00000088;
+        }
+        .nav-btn.active {
+            background: #7ec850;
+            border-color: #aad576;
+            color: #1a1a1a;
+            box-shadow: 0 0 20px #7ec85099;
+            font-weight: bold;
+        }
+
+        /* ============ CONTAINER ============ */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px 15px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ============ SECTIONS ============ */
+        .section {
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ CARD ============ */
+        .card {
+            background: #2d2d2d;
+            border: 4px solid #555;
+            padding: 20px 24px;
+            margin: 16px 0;
+            box-shadow: 6px 6px 0 #00000066;
+            image-rendering: pixelated;
+            position: relative;
+            border-radius: 0;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #7ec850 0px, #7ec850 8px, #5b8c3e 8px, #5b8c3e 16px);
+        }
+        .card h2 {
+            color: #7ec850;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 0 #00000044;
+            border-bottom: 2px solid #444;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h3 {
+            color: #f5c842;
+            font-family: 'Courier New', monospace;
+            font-size: 1.15rem;
+            margin: 18px 0 8px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card p {
+            margin: 6px 0;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        .card ul,
+        .card ol {
+            color: #ccc;
+            margin-left: 22px;
+            font-size: 0.9rem;
+        }
+        .card li {
+            margin: 5px 0;
+        }
+
+        /* ============ TABELAS ============ */
+        .mc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            box-shadow: 4px 4px 0 #00000055;
+            image-rendering: pixelated;
+            font-size: 0.85rem;
+        }
+        .mc-table th {
+            background: #3b2a1a;
+            color: #f5c842;
+            padding: 8px 10px;
+            border: 2px solid #5c3a1e;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        .mc-table td {
+            background: #2a2a2a;
+            color: #ddd;
+            padding: 7px 10px;
+            border: 2px solid #3d3d3d;
+        }
+        .mc-table tr:hover td {
+            background: #333;
+            color: #fff;
+        }
+        .mc-table .icon-cell {
+            font-size: 1.5rem;
+            text-align: center;
+            width: 40px;
+        }
+
+        /* ============ CRAFTING VISUAL ============ */
+        .craft-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a1a1a;
+            border: 3px solid #555;
+            padding: 10px 14px;
+            image-rendering: pixelated;
+            box-shadow: 3px 3px 0 #00000055;
+            margin: 6px 0;
+            flex-wrap: wrap;
+        }
+        .craft-grid {
+            display: inline-grid;
+            grid-template-columns: repeat(3, 24px);
+            grid-template-rows: repeat(3, 24px);
+            gap: 2px;
+            background: #6b6b6b;
+            border: 3px solid #444;
+            padding: 3px;
+            image-rendering: pixelated;
+        }
+        .craft-cell {
+            background: #8b8b8b;
+            border: 1px solid #666;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #333;
+            font-weight: bold;
+        }
+        .craft-cell.filled {
+            background: #c0c0c0;
+            border-color: #999;
+        }
+        .craft-cell.highlight {
+            background: #ffe0a0;
+            border-color: #f5c842;
+        }
+        .craft-arrow {
+            font-size: 1.5rem;
+            color: #f5c842;
+        }
+        .craft-result-box {
+            background: #c8c8c8;
+            border: 3px solid #ffaa00;
+            padding: 6px 12px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+            box-shadow: 2px 2px 0 #00000055;
+            white-space: nowrap;
+        }
+
+        /* ============ DICA / TIP BOX ============ */
+        .tip {
+            background: #1a2a0a;
+            border-left: 6px solid #7ec850;
+            padding: 12px 16px;
+            margin: 14px 0;
+            color: #aad576;
+            box-shadow: 3px 3px 0 #00000044;
+            image-rendering: pixelated;
+            font-size: 0.88rem;
+        }
+        .tip strong {
+            color: #f5c842;
+            letter-spacing: 1px;
+        }
+        .tip. warning {
+            background: #2a0a0a;
+            border-left-color: #ff4444;
+            color: #ff8888;
+        }
+
+        /* ============ BLOCO DECORATIVO ============ */
+        .block-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #333;
+            image-rendering: pixelated;
+            vertical-align: middle;
+            margin: 0 4px;
+            box-shadow: 1px 1px 0 #00000044;
+        }
+        .block-grass {
+            background: linear-gradient(180deg, #7ec850 0%, #7ec850 25%, #5b8c3e 25%, #5b8c3e 100%);
+        }
+        .block-dirt {
+            background: #8b5a2b;
+        }
+        .block-stone {
+            background: #7a7a7a;
+        }
+        .block-wood {
+            background: #b8945c;
+        }
+        .block-planks {
+            background: #c8a050;
+        }
+        .block-obsidian {
+            background: #1a0a2e;
+        }
+        .block-diamond {
+            background: #55ffff;
+        }
+        .block-gold {
+            background: #f5c842;
+        }
+        .block-iron {
+            background: #d4d4d4;
+        }
+
+        /* ============ BARRAS DE STATUS ============ */
+        .status-bars {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #fff;
+            align-items: center;
+        }
+        .heart-row {
+            display: flex;
+            gap: 1px;
+        }
+        .heart {
+            width: 12px;
+            height: 12px;
+            background: #ff2222;
+            border: 1px solid #aa0000;
+            image-rendering: pixelated;
+        }
+        .heart.empty {
+            background: #333;
+            border-color: #222;
+        }
+        .hunger-icon {
+            width: 12px;
+            height: 12px;
+            background: #b8945c;
+            border: 1px solid #6b4a2a;
+            image-rendering: pixelated;
+        }
+
+        /* ============ RESPONSIVO ============ */
+        @media (max-width: 750px) {
+            .header h1 {
+                font-size: 1.6rem;
+                letter-spacing: 1px;
+            }
+            .nav-btn {
+                padding: 6px 9px;
+                font-size: 0.7rem;
+            }
+            .card {
+                padding: 12px;
+            }
+            .mc-table {
+                font-size: 0.7rem;
+            }
+            .mc-table th,
+            .mc-table td {
+                padding: 4px 6px;
+            }
+            .craft-grid {
+                grid-template-columns: repeat(3, 18px);
+                grid-template-rows: repeat(3, 18px);
+                gap: 1px;
+            }
+            .craft-cell {
+                width: 16px;
+                height: 16px;
+                font-size: 9px;
+            }
+            .hotbar-slot {
+                width: 28px;
+                height: 28px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-left: 2px solid #333;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border: 2px solid #333;
+            image-rendering: pixelated;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7ec850;
+        }
+
+        /* ============ PARTICULAS (efeito ao passar o mouse) ============ */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 0.7rem;
+            animation: floatUp 0.8s ease-out forwards;
+        }
+        @keyframes floatUp {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.3);
+            }
+        }
+
+        /* Efeito de foco nos cards */
+        .card:focus-within {
+            border-color: #7ec850;
+            box-shadow: 6px 6px 0 #00000066, 0 0 20px #7ec85044;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Céu com nuvens -->
+    <div class="sky-bg">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        <div class="cloud cloud4"></div>
+    </div>
+    <div class="sun"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="title-block">
+            <h1>⛏️ Guia Minecraft</h1>
+            <p class="sub">📖 Manual de Sobrevivência &amp; Construção</p>
+        </div>
+    </header>
+
+    <!-- Hotbar decorativa -->
+    <div class="hotbar-decor">
+        <span class="hotbar-slot selected" title="Picareta">⛏️</span>
+        <span class="hotbar-slot" title="Espada">🗡️</span>
+        <span class="hotbar-slot" title="Machado">🪓</span>
+        <span class="hotbar-slot" title="Pá">🪏</span>
+        <span class="hotbar-slot" title="Tocha">🔦</span>
+        <span class="hotbar-slot" title="Pão">🍞</span>
+        <span class="hotbar-slot" title="Blocos">🟫</span>
+        <span class="hotbar-slot" title="Arco">🏹</span>
+        <span class="hotbar-slot" title="Balde">🪣</span>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="nav-container" id="navBar">
+        <button class="nav-btn active" data-section="inicio" onclick="navigate('inicio')">🌱 Início</button>
+        <button class="nav-btn" data-section="ferramentas" onclick="navigate('ferramentas')">⛏️ Ferramentas</button>
+        <button class="nav-btn" data-section="mobs" onclick="navigate('mobs')">🧟 Mobs</button>
+        <button class="nav-btn" data-section="redstone" onclick="navigate('redstone')">⚡ Redstone</button>
+        <button class="nav-btn" data-section="construcoes" onclick="navigate('construcoes')">🏠 Construções</button>
+        <button class="nav-btn" data-section="farms" onclick="navigate('farms')">🌾 Farms</button>
+        <button class="nav-btn" data-section="pocoes" onclick="navigate('pocoes')">🧪 Poções</button>
+        <button class="nav-btn" data-section="encantamentos" onclick="navigate('encantamentos')">✨ Encantamentos</button>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+
+        <!-- ============ SEÇÃO INÍCIO ============ -->
+        <section class="section active" id="section-inicio">
+            <div class="card">
+                <h2>🌱 Primeiros Passos no Minecraft</h2>
+                <p>Você acaba de aparecer em um mundo novo. O <strong>sol</strong> está nascendo e você tem aproximadamente <strong>10 minutos</strong> antes que os monstros comecem a surgir. Siga este guia para sobreviver à primeira noite!</p>
+
+                <div class="status-bars">
+                    <span>❤️ Vida:</span>
+                    <span class="heart-row">
+                        <span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span>
+                        <span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span>
+                    </span>
+                    <span>🍗 Fome:</span>
+                    <span class="heart-row">
+                        <span class="hunger-icon"></span><span class="hunger-icon"></span><span class="hunger-icon"></span><span class="hunger-icon"></span><span class="hunger-icon"></span>
+                        <span class="hunger-icon"></span><span class="hunger-icon"></span><span class="hunger-icon"></span><span class="hunger-icon"></span><span class="hunger-icon"></span>
+                    </span>
+                </div>
+
+                <h3>🪵 1. Colete Madeira</h3>
+                <p>Encontre uma <strong>árvore</strong> e segure o <strong>botão esquerdo do mouse</strong> para socar o tronco. Cada tora de madeira dropa 1 item. Colete pelo menos <strong>6 a 10 toras</strong>.</p>
+                <p><span class="block-icon block-wood"></span> Tora de Madeira → 4 <span class="block-icon block-planks"></span> Tábuas (no inventário)</p>
+
+                <h3>🔨 2. Crie uma Bancada de Trabalho</h3>
+                <p>Abra seu inventário (tecla <strong>E</strong>), converta 1 tora em 4 tábuas, e preencha os 4 slots do crafting 2x2 com tábuas para criar uma <strong>Bancada de Trabalho</strong>.</p>
+                <div class="craft-display">
+                    <span class="craft-grid">
+                        <span class="craft-cell filled">🟫</span><span class="craft-cell filled">🟫</span><span class="craft-cell"></span>
+                        <span class="craft-cell filled">🟫</span><span class="craft-cell filled">🟫</span><span class="craft-cell"></span>
+                        <span class="craft-cell"></span><span class="craft-cell"></span><span class="craft-cell"></span>
+                    </span>
+                    <span class="craft-arrow">→</span>
+                    <span class="craft-result-box">🔧 Bancada</span>
+                </div>
+                <p>Coloque a bancada no chão com <strong>botão direito</strong>. Isso desbloqueia o grid de crafting <strong>3x3</strong>.</p>
+
+                <h3>⛏️ 3. Primeiras Ferramentas</h3>
+                <p>Com a bancada, crie <strong>palitos</strong> (2 tábuas empilhadas) e uma <strong>Picareta de Madeira</strong>:</p>
+                <div class="craft-display">
+                    <span class="craft-grid">
+                        <span class="craft-cell filled">🟫</span><span class="craft-cell filled">🟫</span><span class="craft-cell filled">🟫</span>
+                        <span class="craft-cell"></span><span class="craft-cell filled">🥢</span><span class="craft-cell"></span>
+                        <span class="craft-cell"></span><span class="craft-cell filled">🥢</span><span class="craft-cell"></span>
+                    </span>
+                    <span class="craft-arrow">→</span>
+                    <span class="craft-result-box">⛏️ Picareta</span>
+                </div>
+                <p>Use a picareta para minerar <strong>pedra</strong> (paralelepípedo). Com pedra, crie ferramentas melhores!</p>
+
+                <h3>🔥 4. Fornalha e Iluminação</h3>
+                <p>Mine <strong>carvão</strong> (manchas pretas na pedra) ou faça <strong>carvão vegetal</strong> (queime tora na fornalha). Combine carvão + palito para fazer <strong>tochas</strong>.</p>
+                <p>Coloque tochas no seu abrigo! Monstros <strong>não surgem</strong> em áreas iluminadas (nível de luz ≥ 7).</p>
+
+                <div class="tip">
+                    <strong>💡 Dica de Sobrevivência:</strong> Cave um buraco na montanha ou empilhe blocos ao redor para fazer um abrigo rápido. Coloque uma <strong>porta</strong> (6 tábuas na bancada) para bloquear monstros. Zumbis não conseguem abrir portas de madeira na dificuldade Normal ou Fácil!
+                </div>
+
+                <h3>🛏️ 5. Cama e Ponto de Renascimento</h3>
+                <p>Mate <strong>ovelhas</strong> para obter lã (ou use 4 linhas de aranhas). Crie uma cama com <strong>3 lãs + 3 tábuas</strong>. Dormir à noite pula para o amanhecer e define seu ponto de renascimento.</p>
+            </div>
+        </section>
+
+        <!-- ============ SEÇÃO FERRAMENTAS ============ -->
+        <section class="section" id="section-ferramentas">
+            <div class="card">
+                <h2>⛏️ Ferramentas, Armas e Armaduras</h2>
+                <p>Cada material oferece durabilidade, velocidade de mineração e dano diferentes. Escolha bem!</p>
+
+                <h3>📊 Tabela de Materiais</h3>
+                <table class="mc-table">
+                    <tr><th>Material</th><th class="icon-cell">⏳</th><th>Durabilidade</th><th>⚡ Velocidade</th><th>🗡️ Dano (Espada)</th><th>⛏️ Mina</th></tr>
+                    <tr><td>🪵 Madeira</td><td class="icon-cell">🟫</td><td>59</td><td>2x</td><td>4</td><td>Carvão, Pedra</td></tr>
+                    <tr><td>🪨 Pedra</td><td class="icon-cell">🪨</td><td>131</td><td>4x</td><td>5</td><td>Ferro, Lápis</td></tr>
+                    <tr><td>⚙️ Ferro</td><td class="icon-cell">⚙️</td><td>250</td><td>6x</td><td>6</td><td>Ouro, Redstone, Diamante</td></tr>
+                    <tr><td>🥇 Ouro</td><td class="icon-cell">🥇</td><td>32</td><td>12x</td><td>4</td><td>Não recomendado</td></tr>
+                    <tr><td>💎 Diamante</td><td class="icon-cell">💎</td><td>1561</td><td>8x</td><td>7</td><td>Obsidiana, todos</td></tr>
+                    <tr><td>🌟 Netherita</td><td class="icon-cell">🌟</td><td>2031</td><td>9x</td><td>8</td><td>Todos + não queima na lava</td></tr>
+                </table>
+
+                <h3>🔨 Crafts de Ferramentas</h3>
+                <p><strong>Picareta:</strong> 3 materiais no topo + 2 palitos no meio</p>
+                <div class="craft-display">
+                    <span class="craft-grid">
+                        <span class="craft-cell filled">🪨</span><span class="craft-cell filled">🪨</span><span class="craft-cell filled">🪨</span>
+                        <span class="craft-cell"></span><span class="craft-cell filled">🥢</span><span class="craft-cell"></span>
+                        <span class="craft-cell"></span><span class="craft-cell filled">🥢</span><span class="craft-cell"></span>
+                    </span>
+                    <span class="craft-arrow">→</span><span class="craft-result-box">⛏️ Picareta</span>
+                </div>
+                <p><strong>Espada:</strong> 1 material + 2 palitos (vertical)</p>
+                <div class="craft-display">
+                    <span class="craft-grid">
+                        <span class="craft-cell"></span><span class="craft-cell filled">🪨</span><span class="craft-cell"></span>
+                        <span class="craft-cell"></span><span class="craft-cell filled">🪨</span><span class="craft-cell"></span>
+                        <span class="craft-cell"></span><span class="craft-cell filled">🥢</span><span class="craft-cell"></span>
+                    </span>
+                    <span class="craft-arrow">→</span><span class="craft-result-box">🗡️ Espada</span>
+                </div>
+                <p><strong>Machado:</strong> 3 materiais no canto + 2 palitos</p>
+                <div class="craft-display">
+                    <span class="craft-grid">
+                        <span class="craft-cell filled">🪨</span><span class="craft-cell filled">🪨</span><span class="craft-cell"></span>
+                        <span class="craft-cell filled">🪨</span><span class="craft-cell filled">🥢</span><span class="craft-cell"></span>
+                        <span class="craft-cell"></span><span class="craft-cell filled">🥢</span><span class="craft-cell"></span>
+                    </span>
+                    <span class="craft-arrow">→</span><span class="craft-result-box">🪓 Machado</span>
+                </div>
+
+                <h3>🛡️ Armaduras (Proteção por peça)</h3>
+                <table class="mc-table">
+                    <tr><th>Peça</th><th>Couro</th><th>Ferro</th><th>Diamante</th><th>Netherita</th></tr>
+                    <tr><td>⛑️ Capacete</td><td>1</td><td>2</td><td>3</td><td>3</td></tr>
+                    <tr><td>👕 Peitoral</td><td>3</td><td>6</td><td>8</td><td>8</td></tr>
+                    <tr><td>👖 Calças</td><td>2</td><td>5</td><td>6</td><td>6</td></tr>
+                    <tr><td>👢 Botas</td><td>1</td><td>2</td><td>3</td><td>3</td></tr>
+                </table>
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Armaduras de <strong>Netherita</strong> também dão <strong>knockback resistance</strong> (resistência a empurrão) e não queimam na lava. Use uma <strong>Mesa de Ferraria</strong> para combinar diamante + lingote de netherita.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SEÇÃO MOBS ============ -->
+        <section class="section" id="section-mobs">
+            <div class="card">
+                <h2>🧟 Mobs e Seus Drops</h2>
+                <p>Conheça todas as criaturas, classificadas por comportamento: <span style="color:#7ec850;">Passivos</span>, <span style="color:#ffaa44;">Neutros</span> e <span style="color:#ff6b6b;">Hostis</span>.</p>
+
+                <h3>🐷 Passivos</h3>
+                <table class="mc-table">
+                    <tr><th class="icon-cell">Mob</th><th>Nome</th><th>Vida</th><th>Drops</th><th>Local</th></tr>
+                    <tr><td class="icon-cell">🐄</td><td>Vaca</td><td>10</td><td>🥩 Carne Crua (1-3), 🧶 Couro (0-2)</td><td>Planícies</td></tr>
+                    <tr><td class="icon-cell">🐖</td><td>Porco</td><td>10</td><td>🥩 Carne de Porco (1-3)</td><td>Planícies</td></tr>
+                    <tr><td class="icon-cell">🐑</td><td>Ovelha</td><td>8</td><td>🧶 Lã (1), 🥩 Carneiro (1-2)</td><td>Planícies</td></tr>
+                    <tr><td class="icon-cell">🐔</td><td>Galinha</td><td>4</td><td>🪶 Pena (0-2), 🍗 Frango (1), 🥚 Ovo (a cada 5-10min)</td><td>Planícies</td></tr>
+                    <tr><td class="icon-cell">🐟</td><td>Bacalhau</td><td>3</td><td>🐟 Peixe Cru (1)</td><td>Oceanos</td></tr>
+                    <tr><td class="icon-cell">🐎</td><td>Cavalo</td><td>15-30</td><td>🧶 Couro (0-2)</td><td>Planícies</td></tr>
+                </table>
+
+                <h3>🐺 Neutros</h3>
+                <table class="mc-table">
+                    <tr><th class="icon-cell">Mob</th><th>Nome</th><th>Vida</th><th>Drops</th><th>Condição</th></tr>
+                    <tr><td class="icon-cell">🐺</td><td>Lobo</td><td>8</td><td>Nenhum (domável com ossos)</td><td>Ataca se ferido</td></tr>
+                    <tr><td class="icon-cell">🐻‍❄️</td><td>Urso Polar</td><td>30</td><td>🐟 Peixe Cru (0-2)</td><td>Ataca perto de filhote</td></tr>
+                    <tr><td class="icon-cell">🐝</td><td>Abelha</td><td>10</td><td>Nenhum</td><td>Ataca se colher mel sem fogueira</td></tr>
+                    <tr><td class="icon-cell">🕷️</td><td>Aranha (dia)</td><td>16</td><td>🕸️ Linha (0-2), 👁️ Olho de Aranha</td><td>Neutra com luz ≥ 11</td></tr>
+                </table>
+
+                <h3>💀 Hostis</h3>
+                <table class="mc-table">
+                    <tr><th class="icon-cell">Mob</th><th>Nome</th><th>Vida</th><th>Drops Principais</th><th>Perigo</th></tr>
+                    <tr><td class="icon-cell">🧟</td><td>Zumbi</td><td>20</td><td>🥩 Carne Podre (0-2), raro: 🥕/🥔/⚙️</td><td>Queima no sol</td></tr>
+                    <tr><td class="icon-cell">💀</td><td>Esqueleto</td><td>20</td><td>🦴 Osso (0-2), 🏹 Flecha (0-2)</td><td>Ataca à distância</td></tr>
+                    <tr><td class="icon-cell">🧨</td><td>Creeper</td><td>20</td><td>💣 Pólvora (0-2), raro: 🎭 Cabeça</td><td>Explode!</td></tr>
+                    <tr><td class="icon-cell">🕷️</td><td>Aranha (noite)</td><td>16</td><td>🕸️ Linha, 👁️ Olho</td><td>Hostil no escuro</td></tr>
+                    <tr><td class="icon-cell">🧙‍♀️</td><td>Bruxa</td><td>26</td><td>🔴 Redstone, 💣 Pólvora, 🍬 Açúcar, 🧪 Frasco</td><td>Lança poções</td></tr>
+                    <tr><td class="icon-cell">👾</td><td>Enderman</td><td>40</td><td>🟣 Pérola do Fim (0-1)</td><td>Não olhe nos olhos!</td></tr>
+                    <tr><td class="icon-cell">🐉</td><td>Dragão do Fim</td><td>200</td><td>⭐ XP (12000), 🥚 Ovo do Dragão</td><td>Chefe final</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============ SEÇÃO REDSTONE ============ -->
+        <section class="section" id="section-redstone">
+            <div class="card">
+                <h2>⚡ Redstone - Guia de Circuitos</h2>
+                <p>A redstone é a eletricidade do Minecraft. Permite criar de portas automáticas a computadores funcionais!</p>
+
+                <h3>🔴 Componentes Básicos</h3>
+                <table class="mc-table">
+                    <tr><th>Componente</th><th>Função</th><th>Craft</th></tr>
+                    <tr><td>🔴 Pó de Redstone</td><td>Conduz sinal (até 15 blocos, perde 1 de força por bloco)</td><td>Minerar minério de redstone</td></tr>
+                    <tr><td>🔁 Repetidor</td><td>Renova sinal (força 15), cria delay (1-4 ticks = 0.05-0.2s)</td><td>3 🪨 + 2 🔴 Tochas + 1 🔴 Pó</td></tr>
+                    <tr><td>🔀 Comparador</td><td>Compara sinais, mede conteúdo de baús e fornalhas</td><td>3 🪨 + 3 🔴 Tochas + 1 💎 Quartzo</td></tr>
+                    <tr><td>🔴 Tocha de Redstone</td><td>Fonte de sinal (força 15), INVERTE sinal</td><td>1 🔴 Pó + 1 🥢 Palito</td></tr>
+                    <tr><td>📦 Bloco de Redstone</td><td>Fonte de sinal constante (força 15)</td><td>9 🔴 Pós</td></tr>
+                    <tr><td>🔘 Botão</td><td>Pulso curto (pedra: 1s / madeira: 0.5s)</td><td>1 🪨 ou 🟫</td></tr>
+                    <tr><td>🖲️ Alavanca</td><td>Sinal constante liga/desliga</td><td>1 🥢 + 1 🪨</td></tr>
+                    <tr><td>📋 Placa de Pressão</td><td>Ativa ao pisar (madeira: qualquer; pedra: mobs; ferro: peso)</td><td>2 🟫 ou 2 🪨 ou 2 ⚙️</td></tr>
+                </table>
+
+                <h3>💡 Conceitos Fundamentais</h3>
+                <p><strong>Força do Sinal (0-15):</strong> O pó de redstone perde 1 de força a cada bloco. Após 15 blocos, o sinal morre. Use <strong>repetidores</strong> para renovar.</p>
+                <p><strong>Delay (Atraso):</strong> 1 tick = 0.05 segundos. Repetidores adicionam 1-4 ticks. Ideal para sincronizar mecanismos.</p>
+                <p><strong>Inversão Lógica (NOT):</strong> Uma tocha de redstone no lado de um bloco DESLIGA quando o bloco recebe energia. Isso cria portas lógicas.</p>
+
+                <h3>🔧 Circuitos Práticos</h3>
+                <div class="tip">
+                    <strong>🚪 Porta Automática com Placa de Pressão:</strong><br>
+                    1. Coloque uma placa de pressão na frente da porta.<br>
+                    2. Conecte pó de redstone da placa até o bloco sob a porta.<br>
+                    3. Ao pisar, a porta abre instantaneamente!<br>
+                    <em>Para porta dupla: conecte redstone a ambas.</em>
+                </div>
+                <div class="tip">
+                    <strong>⏱️ Clock (Pisca-Pisca):</strong><br>
+                    Coloque 2 repetidores apontando um para o outro, formando um loop com pó de redstone. Ajuste o delay para controlar a velocidade. Use para farms automáticos (dispensers de farinha de osso).
+                </div>
+                <div class="tip">
+                    <strong>📦 Sistema de Coleta com Funil:</strong><br>
+                    Funis puxam itens de cima e empurram para baús. Use comparadores para detectar quando o baú está cheio e emitir sinal de redstone.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SEÇÃO CONSTRUÇÕES ============ -->
+        <section class="section" id="section-construcoes">
+            <div class="card">
+                <h2>🏠 Guia de Construções</h2>
+                <p>Construir é a essência do Minecraft. Aqui estão técnicas para criar estruturas impressionantes.</p>
+
+                <h3>📐 Princípios de Design</h3>
+                <ul>
+                    <li><strong>Profundidade:</strong> Evite paredes planas. Use escadas, lajes, cercas e vidros para criar camadas.</li>
+                    <li><strong>Contraste:</strong> Combine madeira clara (carvalho) com pedra escura (ardósia) para destacar.</li>
+                    <li><strong>Proporção Áurea:</strong> Janelas ocupando 1/3 da parede, telhados com inclinação de 45° (escadas).</li>
+                    <li><strong>Detalhes:</strong> Vasos com flores, tapetes, quadros, luminárias (tocha em cima de cerca).</li>
+                </ul>
+
+                <h3>🏡 Casa de Sobrevivência (8x8)</h3>
+                <ol>
+                    <li>Base de <span class="block-icon block-stone"></span> paralelepípedo (8x8).</li>
+                    <li>Paredes de <span class="block-icon block-planks"></span> tábuas com 4 blocos de altura.</li>
+                    <li>Janelas de <span class="block-icon" style="background:#aaddff;"></span> vidro (2x1) em cada parede.</li>
+                    <li>Telhado em V com <span class="block-icon block-wood"></span> escadas de madeira.</li>
+                    <li>Porta na frente, tochas nos cantos.</li>
+                </ol>
+
+                <h3>🏰 Castelo Medieval</h3>
+                <p>Use <span class="block-icon block-stone"></span> pedra lisa, tijolos de pedra, <span class="block-icon block-wood"></span> madeira de pinheiro e grades de ferro.</p>
+                <ul>
+                    <li><strong>Torres:</strong> Cilíndricas com raio de 4-5 blocos, ameias no topo (dentes).</li>
+                    <li><strong>Muralhas:</strong> 5 blocos de altura, 2 de espessura.</li>
+                    <li><strong>Ponte Levadiça:</strong> Portões de cerca + redstone com alavanca.</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>🎨 Paleta Medieval:</strong> Paralelepípedo + Tijolos de Pedra + Madeira de Carvalho Escuro + Troncos de Pinheiro (sem casca) + Pedra Musgosa para efeito envelhecido.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SEÇÃO FARMS ============ -->
+        <section class="section" id="section-farms">
+            <div class="card">
+                <h2>🌾 Farms e Automação</h2>
+                <p>Farms são a melhor forma de obter recursos infinitos. Aqui estão as mais importantes.</p>
+
+                <h3>🌿 Farm de Plantações</h3>
+                <p>Trigo, cenoura, batata, beterraba. A água irriga até <strong>4 blocos</strong> de distância. Use <strong>aldeões fazendeiros</strong> para colheita automática ou sistemas de água com dispensers.</p>
+
+                <h3>🐄 Farm de Animais</h3>
+                <table class="mc-table">
+                    <tr><th>Animal</th><th>Alimento</th><th>Produto</th></tr>
+                    <tr><td>🐄 Vaca</td><td>🌾 Trigo</td><td>Carne, Couro, Leite (balde)</td></tr>
+                    <tr><td>🐑 Ovelha</td><td>🌾 Trigo</td><td>Lã (tosquia com tesoura), Carneiro</td></tr>
+                    <tr><td>🐖 Porco</td><td>🥕 Cenoura</td><td>Carne de Porco</td></tr>
+                    <tr><td>🐔 Galinha</td><td>🌱 Sementes</td><td>Ovos, Penas, Frango</td></tr>
+                </table>
+
+                <h3>💀 Farm de Mobs (XP e Drops)</h3>
+                <p>Construa uma sala escura (7x7, altura 2) com canais de água empurrando mobs para um funil. Ilumine os arredores para forçar o surgimento dentro da sala.</p>
+                <p>Para <strong>spawners</strong> (geradores): construa uma sala ao redor com água levando a um ponto de morte (lava controlada ou queda).</p>
+
+                <h3>🔩 Farm de Ferro (Avançado)</h3>
+                <p>Usa 3 aldeões + 1 zumbi para gerar <strong>Golems de Ferro</strong>. Plataformas com água empurram os golems para um poço de morte. Produção: ~400 barras/hora.</p>
+
+                <div class="tip">
+                    <strong>💡 Progressão de Farms:</strong> Comece com galinhas (ovos fáceis) → trigo → vacas → mob farm escura → farm de ferro → farm de ouro no Nether.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SEÇÃO POÇÕES ============ -->
+        <section class="section" id="section-pocoes">
+            <div class="card">
+                <h2>🧪 Poções e Alquimia</h2>
+                <p>Criar poções requer uma <strong>Estação de Poções</strong> (craft: 3 paralelepípedos + 1 vara de blaze).</p>
+
+                <h3>📜 Ingredientes Base</h3>
+                <table class="mc-table">
+                    <tr><th>Ingrediente</th><th>Efeito Base</th><th>Obtido</th></tr>
+                    <tr><td>🫧 Frasco de Água</td><td>Base para todas as poções</td><td>Balde de água + frasco de vidro</td></tr>
+                    <tr><td>🟤 Verruga do Nether</td><td>Poção Estranha (base para efeitos)</td><td>Fortaleza do Nether</td></tr>
+                    <tr><td>🟡 Pó de Blaze</td><td>Força</td><td>Drop de Blaze (Nether)</td></tr>
+                    <tr><td>🍈 Fatia de Melancia Brilhante</td><td>Cura Instantânea</td><td>Melancia + pó de ouro</td></tr>
+                    <tr><td>🥕 Cenoura Dourada</td><td>Visão Noturna</td><td>Cenoura + pó de ouro</td></tr>
+                    <tr><td>🕷️ Olho de Aranha Fermentado</td><td>Inverte efeitos</td><td>Olho de aranha + açúcar + cogumelo</td></tr>
+                    <tr><td>🔴 Pó de Redstone</td><td>Aumenta duração</td><td>Minério de redstone</td></tr>
+                    <tr><td>💎 Pó de Pedra Luminosa</td><td>Aumenta potência (nível II)</td><td>Bloco de pedra luminosa (Nether)</td></tr>
+                    <tr><td>💥 Pólvora</td><td>Poção Arremessável</td><td>Drop de Creeper</td></tr>
+                </table>
+
+                <h3>🧪 Receitas Úteis</h3>
+                <p><strong>Poção de Cura II:</strong> Frasco de água → Verruga do Nether → Melancia Brilhante → Pó de Pedra Luminosa</p>
+                <p><strong>Poção de Força II:</strong> Frasco de água → Verruga do Nether → Pó de Blaze → Pó de Pedra Luminosa</p>
+                <p><strong>Poção de Invisibilidade:</strong> Poção de Visão Noturna + Olho de Aranha Fermentado</p>
+            </div>
+        </section>
+
+        <!-- ============ SEÇÃO ENCANTAMENTOS ============ -->
+        <section class="section" id="section-encantamentos">
+            <div class="card">
+                <h2>✨ Encantamentos e Mesa de Encantar</h2>
+                <p>Encantar itens melhora drasticamente seu equipamento. Use uma <strong>Mesa de Encantamentos</strong> (craft: 4 obsidianas + 2 diamantes + 1 livro).</p>
+
+                <h3>📚 Principais Encantamentos</h3>
+                <table class="mc-table">
+                    <tr><th>Encantamento</th><th>Nível Máx.</th><th>Aplica em</th><th>Efeito</th></tr>
+                    <tr><td>⚔️ Afiação</td><td>V</td><td>Espada, Machado</td><td>+3 de dano por nível</td></tr>
+                    <tr><td>🛡️ Proteção</td><td>IV</td><td>Armadura</td><td>+4% redução de dano por nível</td></tr>
+                    <tr><td>⛏️ Eficiência</td><td>V</td><td>Ferramentas</td><td>+25% velocidade de mineração</td></tr>
+                    <tr><td>🔱 Fortuna</td><td>III</td><td>Picareta</td><td>Multiplica drops de minérios</td></tr>
+                    <tr><td>🪶 Toque Suave</td><td>I</td><td>Picareta</td><td>Mina blocos sem quebrá-los</td></tr>
+                    <tr><td>🏹 Força</td><td>V</td><td>Arco</td><td>+25% dano de flecha</td></tr>
+                    <tr><td>♾️ Infinidade</td><td>I</td><td>Arco</td><td>Flechas infinitas (precisa de 1)</td></tr>
+                    <tr><td>🔥 Chama</td><td>I</td><td>Arco</td><td>Flechas flamejantes</td></tr>
+                    <tr><td>🌊 Lealdade</td><td>III</td><td>Tridente</td><td>Tridente retorna ao jogador</td></tr>
+                    <tr><td>💨 Repulsão</td><td>II</td><td>Espada</td><td>Empurra inimigos para trás</td></tr>
+                </table>
+
+                <h3>📖 Estantes e Nível Máximo</h3>
+                <p>Para atingir encantamentos de nível 30, você precisa de <strong>15 estantes</strong> ao redor da mesa (1 bloco de distância, formando um U). Cada estante = 2 níveis de encantamento disponíveis.</p>
+
+                <div class="tip">
+                    <strong>💡 Dica:</strong> Use a <strong>Mesa de Ferraria</strong> para combinar itens encantados sem perder os encantamentos. Use a <strong>Bigorna</strong> para aplicar livros encantados em ferramentas.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ============ NAVEGAÇÃO ============
+        function navigate(sectionName) {
+            // Esconde todas as seções
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Mostra a seção alvo
+            const target = document.getElementById('section-' + sectionName);
+            if (target) {
+                target.classList.add('active');
+            }
+            // Atualiza botões da nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-section') === sectionName) {
+                    btn.classList.add('active');
+                }
+            });
+            // Atualiza hotbar
+            document.querySelectorAll('.hotbar-slot').forEach((slot, i) => {
+                slot.classList.remove('selected');
+            });
+            // Seleciona um slot aleatório ou baseado na seção
+            const hotbarMap = {
+                'inicio': 4,
+                'ferramentas': 0,
+                'mobs': 1,
+                'redstone': 8,
+                'construcoes': 7,
+                'farms': 5,
+                'pocoes': 6,
+                'encantamentos': 6
+            };
+            const slotIndex = hotbarMap[sectionName] || 0;
+            const slots = document.querySelectorAll('.hotbar-slot');
+            if (slots[slotIndex]) slots[slotIndex].classList.add('selected');
+
+            // Scroll suave
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Atualiza hash
+            window.location.hash = sectionName;
+        }
+
+        // ============ INICIALIZAÇÃO ============
+        document.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && document.getElementById('section-' + hash)) {
+                navigate(hash);
+            } else {
+                navigate('inicio');
+            }
+        });
+
+        // ============ EFEITO DE PARTÍCULAS AO CLICAR ============
+        document.addEventListener('click', function(e) {
+            const particle = document.createElement('span');
+            particle.className = 'particle';
+            particle.textContent = '⛏️';
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            particle.style.color = '#f5c842';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 800);
+        });
+
+        // ============ HOTBAR CLICÁVEL ============
+        document.querySelectorAll('.hotbar-slot').forEach((slot, index) => {
+            slot.addEventListener('click', () => {
+                const sectionMap = ['ferramentas', 'mobs', 'ferramentas', 'ferramentas', 'inicio',
+                    'farms', 'pocoes', 'construcoes', 'redstone'
+                ];
+                const section = sectionMap[index] || 'inicio';
+                navigate(section);
+            });
+        });
+
+        console.log('⛏️ Guia Minecraft carregado!');
+        console.log('🌱 Use o menu para explorar tutoriais completos.');
+        console.log('💡 Clique em qualquer lugar para ver partículas!');
+    </script>
+</body>
+</html>
